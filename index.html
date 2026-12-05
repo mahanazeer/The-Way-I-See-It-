@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Writing Room — Maha Nazeer</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:25px 20px;
+ background:#f8f6ef;
+ color:#29251f;
+ font-family:Georgia,serif;
+}
+header,main{
+ max-width:720px;
+ margin:auto;
+}
+header{
+ text-align:center;
+ padding:45px 0 28px;
+}
+.brand{
+ font-size:12px;
+ letter-spacing:4px;
+ color:#777064;
+}
+.line{
+ border-top:2px double #827b6d;
+ margin:20px 0;
+}
+.sub{
+ font-size:12px;
+ letter-spacing:3px;
+ color:#9a8d70;
+}
+h1{
+ font-size:clamp(32px,7vw,48px);
+ font-weight:normal;
+ text-align:center;
+ line-height:1.25;
+ margin:30px 0 15px;
+}
+.author{
+ font-size:16px;
+ font-style:italic;
+ color:#777064;
+ text-align:center;
+}
+.library{
+ margin-top:45px;
+}
+.entry{
+ display:block;
+ text-decoration:none;
+ color:inherit;
+ padding:24px 5px;
+ border-bottom:1px solid #ded8cc;
+}
+.entry .date{
+ font-size:11px;
+ letter-spacing:2px;
+ color:#9a8d70;
+}
+.entry h2{
+ font-size:25px;
+ font-weight:normal;
+ line-height:1.3;
+ margin:12px 0 5px;
+}
+.entry .by{
+ font-size:14px;
+ font-style:italic;
+ color:#777064;
+}
+.entry:active{opacity:.65}
+.story{
+ display:none;
+ max-width:650px;
+ margin:55px auto;
+}
+.story h1{
+ margin:35px 0 20px;
+}
+.story .content{
+ font-size:18px;
+ line-height:2;
+ white-space:pre-wrap;
+}
+.back{
+ display:inline-block;
+ margin-top:35px;
+ color:#81745c;
+ text-decoration:none;
+ font-size:14px;
+}
+footer{
+ text-align:center;
+ margin:75px 0 25px;
+ font-size:11px;
+ letter-spacing:3px;
+ color:#968b79;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">THE WRITING ROOM</div>
+ <div class="line"></div>
+ <div class="sub">A COLLECTION OF WRITINGS</div>
+</header>
+
+<main id="library" class="library"></main>
+
+<section id="story" class="story">
+ <div class="brand" style="text-align:center">THE WRITING ROOM</div>
+ <div class="line"></div>
+ <div class="sub" id="date" style="text-align:center"></div>
+ <h1 id="title"></h1>
+ <div class="line" style="width:100px;margin:25px auto"></div>
+ <div class="author">by Maha Nazeer</div>
+ <div class="line"></div>
+ <div class="content" id="content"></div>
+ <a class="back" href="./">← Back to writings</a>
+</section>
+
+<footer>MAHA NAZEER · THE WRITING ROOM</footer>
+
+<script>
+const writings=[
+ {
+ id:"first-note",
+ title:"A little introduction",
+ date:"05 DEC 2026",
+ content:"Welcome to my writing room.\n\nA small collection of my thoughts, personal experiences and opinions."
+ },
+ {
+ id:"second-note",
+ title:"The way I see things",
+ date:"05 DEC 2026",
+ content:"Your writing will appear here."
+ }
+];
+
+const library=document.getElementById("library");
+const story=document.getElementById("story");
+const params=new URLSearchParams(location.search);
+const selected=params.get("post");
+
+if(selected){
+ const item=writings.find(x=>x.id===selected);
+ if(item){
+  library.style.display="none";
+  story.style.display="block";
+  document.title=item.title+" — The Writing Room";
+  document.getElementById("date").textContent="STORY · "+item.date;
+  document.getElementById("title").textContent=item.title;
+  document.getElementById("content").textContent=item.content;
+ }
+}
+
+writings.forEach(item=>{
+ const link=document.createElement("a");
+ link.className="entry";
+ link.href="?post="+encodeURIComponent(item.id);
+ link.innerHTML=
+ '<div class="date">'+item.date+'</div>'+
+ '<h2></h2><div class="by">by Maha Nazeer</div>';
+ link.querySelector("h2").textContent=item.title;
+ library.appendChild(link);
+});
+</script>
+</body>
+</html>
